@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel del Estudiante</title>
+  <link rel="stylesheet" href="student-dashboard.css" />
+</head>
+<body>
+  <div class="dashboard-shell">
+    <aside class="sidebar-card">
+      <div class="brand-block">
+        <p class="eyebrow">LUTA E DANÇA</p>
+        <h1>Panel del estudiante</h1>
+        <p class="brand-copy">Entrenamiento, progreso y planificación de tu camino en grappling.</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="avatar-ring">👤</div>
+        <div>
+          <p class="profile-label">Alumno</p>
+          <h2 id="student-name">Nombre</h2>
+          <p class="profile-meta" id="student-meta">Rango</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navegación del dashboard">
+        <a class="nav-item active" href="#">🏆 Inicio</a>
+        <a class="nav-item" href="#">📅 Clases</a>
+        <a class="nav-item" href="#">📈 Progreso</a>
+        <a class="nav-item" href="#">💬 Comunidad</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="footer-label">Próxima clase</p>
+        <div class="focus-chip">🥋 Grappling ágil</div>
+        <p class="footer-copy">Lunes · 19:30 · Sala principal</p>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <section class="dashboard-topbar">
+        <div class="dashboard-topbar-copy">
+          <p class="eyebrow">Centro de actividad</p>
+          <h2>Tablero comunitario</h2>
+        </div>
+
+        <div class="notification-widget">
+          <button id="notification-toggle" class="notification-toggle" type="button" aria-expanded="false" aria-controls="notification-panel">
+            <span class="notification-icon">🔔</span>
+            <span id="notification-badge" class="notification-badge">0</span>
+          </button>
+
+          <div id="notification-panel" class="notification-panel hidden" role="dialog" aria-label="Notificaciones">
+            <div class="notification-panel-header">
+              <div>
+                <p class="eyebrow">Avisos</p>
+                <h3>Notificaciones</h3>
+              </div>
+              <button id="mark-all-read-btn" class="ghost-btn small-btn" type="button">Marcar todas</button>
+            </div>
+            <div id="notification-list" class="notification-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Bienvenido de vuelta</p>
+          <h2 id="dashboard-title">Hola, atleta</h2>
+          <p class="hero-text">Tu entrenamiento está listo para avanzar. Revisa la planificación, tu progreso y la próxima clase guiada.</p>
+          <div class="hero-badges">
+            <span class="hero-badge">🔥 En racha</span>
+            <span class="hero-badge" id="hero-rank-badge">faixa</span>
+            <span class="hero-badge">⚡ Plan activo</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Mapa visual del entrenamiento">
+          <div class="hero-cover"></div>
+          <div class="hero-overlay">
+            <div class="hero-kicker">Ritmo semanal</div>
+            <div class="hero-metric">84%</div>
+            <p>de consistencia en entrenamiento esta semana</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Resumen del alumno">
+        <article class="stat-card large">
+          <div class="stat-header">
+            <p class="stat-label">Progreso de rango</p>
+            <span class="stat-tag" id="student-rank">faixa</span>
+          </div>
+          <div class="progress-block">
+            <div class="progress-total">
+              <div id="progress-bar" class="progress-fill"></div>
+            </div>
+            <div class="progress-copy">
+              <span id="progress-percent">72%</span>
+              <span class="progress-note">Hacia tu siguiente objetivo</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">Asistencia</p>
+          <div class="big-metric">18/20</div>
+          <p class="stat-note">Clases completadas este mes</p>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">Siguiente clase</p>
+          <div class="big-metric">19:30</div>
+          <p class="stat-note">Lunes · Sala principal</p>
+        </article>
+      </section>
+
+      <section class="dashboard-body-grid">
+        <div class="main-stream">
+          <section class="content-grid">
+            <article class="panel-card lessons-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Agenda</p>
+                  <h3>Clases de hoy</h3>
+                </div>
+                <span class="panel-pill">3 sesiones</span>
+              </div>
+
+              <ul class="session-list">
+                <li class="session-item">
+                  <div>
+                    <p class="session-title">Control de guardia</p>
+                    <p class="session-time">08:00 · 45 min</p>
+                  </div>
+                  <span class="session-status done">Completada</span>
+                </li>
+                <li class="session-item">
+                  <div>
+                    <p class="session-title">Técnicas de sweep</p>
+                    <p class="session-time">12:30 · 60 min</p>
+                  </div>
+                  <span class="session-status active">Activa</span>
+                </li>
+                <li class="session-item">
+                  <div>
+                    <p class="session-title">Drills de presión</p>
+                    <p class="session-time">18:00 · 50 min</p>
+                  </div>
+                  <span class="session-status upcoming">Próximo</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="panel-card plan-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Plan</p>
+                  <h3>Semana de entrenamiento</h3>
+                </div>
+                <span class="panel-pill soft">Optimizado</span>
+              </div>
+
+              <div class="plan-list">
+                <div class="plan-row">
+                  <div class="plan-day">L</div>
+                  <div>
+                    <p class="plan-title">Trabajo de postura</p>
+                    <p class="plan-subtitle">Fundamentos + movilidad</p>
+                  </div>
+                </div>
+                <div class="plan-row">
+                  <div class="plan-day">M</div>
+                  <div>
+                    <p class="plan-title">Control de guardia</p>
+                    <p class="plan-subtitle">Drills combinados</p>
+                  </div>
+                </div>
+                <div class="plan-row">
+                  <div class="plan-day">X</div>
+                  <div>
+                    <p class="plan-title">Ruedas y transiciones</p>
+                    <p class="plan-subtitle">Sesión técnica avanzada</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="bottom-grid">
+            <article class="panel-card insight-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Entrenador</p>
+                  <h3>Mensaje del coach</h3>
+                </div>
+              </div>
+              <p class="insight-copy">Tu control de guardia ha mejorado un 18% esta semana. Mantén la concentración en la postura y la presión estable.</p>
+              <div class="coach-note">
+                <span class="coach-badge">Coach</span>
+                <span class="coach-name">Prof. Hugo Silva</span>
+              </div>
+            </article>
+
+            <article class="panel-card profile-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Cuenta</p>
+                  <h3>Mi perfil</h3>
+                </div>
+                <button id="logout-btn" class="ghost-btn" type="button">Cerrar sesión</button>
+              </div>
+
+              <div class="profile-stats">
+                <div class="mini-stat">
+                  <span class="mini-label">Pago</span>
+                  <strong id="payment-method">Tarjeta</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Estado</span>
+                  <strong id="account-status">Activo</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Última sesión</span>
+                  <strong id="last-session">Hoy</strong>
+                </div>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <aside class="forum-rail" aria-label="Foro de estudiantes">
+          <article class="panel-card forum-panel">
+            <div class="forum-header">
+              <div>
+                <p class="eyebrow">Comunidad</p>
+                <h3>Foro de estudiantes</h3>
+              </div>
+              <span class="forum-live-pill">● En vivo</span>
+            </div>
+
+            <div class="forum-prompt-box">
+              <p class="forum-prompt-title">Comparte tu duda con la comunidad</p>
+              <p class="forum-prompt-copy">Preguntas técnicas, rutinas, consejos de movilidad y estrategias de combate.</p>
+              <label class="sr-only" for="forum-message">Escribe tu pregunta del foro</label>
+              <textarea id="forum-message" class="forum-textarea" rows="4" placeholder="Escribe una pregunta..."></textarea>
+              <div class="forum-prompt-actions">
+                <span class="forum-hint">Usa hashtags como #guardia #movilidad</span>
+                <button id="publish-forum-btn" class="ghost-btn small-btn" type="button">Publicar</button>
+              </div>
+            </div>
+
+            <div id="forum-filter-chips" class="forum-filter-chips" aria-label="Filtros de hashtags"></div>
+
+            <div id="forum-post-list" class="forum-post-list" aria-live="polite"></div>
+          </article>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="student-dashboard.js"></script>
+</body>
+</html>
